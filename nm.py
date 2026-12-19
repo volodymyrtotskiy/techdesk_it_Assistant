@@ -1,12 +1,12 @@
 import platform
 import random
-import string 
+import string               
 import datetime
 
 
 def computer_info():
     print("\n===== COMPUTER INFORMATION =====")
-    print("Operating system:", platdorm.system())
+    print("Operating system:", platform.system())
     print("OS version:", platform.version())
     print("Python version:", platform.python_version())
     print("Computer name:", platform.node())
@@ -23,8 +23,8 @@ def memory_calculator():
     print("4. GB to TB")
 
     try:
-        choice = int(input("Choose conversation:"))
-        value = float(input("Enter Value:"))
+        choice = int(input("Choose conversion: "))
+        value = float(input("Enter value: "))
 
         if value < 0:
             print("Value cannot be negative!")
@@ -32,19 +32,20 @@ def memory_calculator():
 
         if choice == 1:
             result = value / 1024
-        elif choice == 2:                
+        elif choice == 2:
             result = value / 1024
-        elif choice == 3:                
+        elif choice == 3:
             result = value * 1024
-        elif choice == 4:                
+        elif choice == 4:
             result = value / 1024
         else:
-            print("Invalid Choice!")
+            print("Invalid choice!")
             return
 
         print("Result:", result)
 
-        save_history(f"Memory conversion: {value} with choice {choice} resulted in {result}")
+        save_history(
+            f"Memory conversion: {value}, choice {choice}, result {result}")
 
     except ValueError:
         print("Invalid input! Please enter a number!")
@@ -53,14 +54,18 @@ def password_generator():
     print("\n===== PASSWORD GENERATOR =====")
 
     try:
-        length = int(input("Enter password length:"))
+        length = int(input("Enter password length: "))
+
         if length < 8 or length > 64:
             print("Password length must be between 8 and 64 characters!")
             return
 
-        charachters = string.ascii_letters + string.digits + string.punctuation
+        characters = string.ascii_letters + string.digits + string.punctuation
 
-        password = ''.join(random.choice(charachters)  for i in range(length))
+        password = ''.join(
+            random.choice(characters) for i in range(length)
+        )
+
         print("Generated password:", password)
 
         save_history("Generated a password")
@@ -68,9 +73,11 @@ def password_generator():
     except ValueError:
         print("Invalid input! Please enter a number!")
 
+
 def password_checker():
     print("\n===== PASSWORD CHECKER =====")
-    password = input("Enter password to check:")
+
+    password = input("Enter password to check: ")
 
     score = 0
 
@@ -94,7 +101,7 @@ def password_checker():
     save_history("Checked password strength")
 
 
-def it_commamds():
+def it_commands():
     print("\n===== IT COMMANDS =====")
 
     commands = {
@@ -114,18 +121,20 @@ def it_commamds():
 
     save_history("Viewed IT commands")
 
+
 def save_history(action):
     date = datetime.datetime.now().strftime("%Y-%m-%d %H:%M:%S")
 
-    with open("history.txt", "a") as file:
+    with open("history.txt", "a", encoding="utf-8") as file:
         file.write(f"{date} - {action}\n")
 
 
 def show_history():
     print("\n===== HISTORY =====")
+
     try:
         with open("history.txt", "r", encoding="utf-8") as file:
-        history = file.read()
+            history = file.read()
 
         if history:
             print(history)
@@ -133,7 +142,6 @@ def show_history():
             print("No history found.")
     except FileNotFoundError:
         print("No history found.")
-
 
 
 def main():
@@ -150,7 +158,6 @@ def main():
         print("6. Show History")
         print("0. Exit")
 
-
         print("=" * 35)
 
         choice = input("Enter your choice (0-6): ")
@@ -164,7 +171,7 @@ def main():
         elif choice == "4":
             password_checker()
         elif choice == "5":
-            it_commamds()
+                it_commands()
         elif choice == "6":
             show_history()
         elif choice == "0":
@@ -174,4 +181,4 @@ def main():
             print("Invalid choice! Please enter a number between 0 and 6.")
 
 if __name__ == "__main__":
-    main()q
+    main()
