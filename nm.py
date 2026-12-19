@@ -41,4 +41,137 @@ def memory_calculator():
         else:
             print("Invalid Choice!")
             return
-        
+
+        print("Result:", result)
+
+        save_history(f"Memory conversion: {value} with choice {choice} resulted in {result}")
+
+    except ValueError:
+        print("Invalid input! Please enter a number!")
+
+def password_generator():
+    print("\n===== PASSWORD GENERATOR =====")
+
+    try:
+        length = int(input("Enter password length:"))
+        if length < 8 or length > 64:
+            print("Password length must be between 8 and 64 characters!")
+            return
+
+        charachters = string.ascii_letters + string.digits + string.punctuation
+
+        password = ''.join(random.choice(charachters)  for i in range(length))
+        print("Generated password:", password)
+
+        save_history("Generated a password")
+
+    except ValueError:
+        print("Invalid input! Please enter a number!")
+
+def password_checker():
+    print("\n===== PASSWORD CHECKER =====")
+    password = input("Enter password to check:")
+
+    score = 0
+
+    if len(password) >= 8:
+        score += 1
+
+    if any(char.isdigit() for char in password):
+        score += 1
+
+    if any(char.isupper() for char in password):
+        score += 1
+
+    if any(char.islower() for char in password):
+        score += 1
+
+    if any(char in string.punctuation for char in password):
+        score += 1
+
+    print("Password strength score:", score, "/ 5")
+
+    save_history("Checked password strength")
+
+
+def it_commamds():
+    print("\n===== IT COMMANDS =====")
+
+    commands = {
+        "ping": "Check the network connection to a server",
+        "ipconfig": "Display IP configuration information",
+        "ifconfig": "Display network interface configuration information",
+        "cd": "Change the current directory",
+        "mkdir": "Create a new directory",
+        "python": "Run a Python script or start the Python interpreter",
+        "clear": "Clear the terminal screen",
+        "cls": "Clear the command prompt screen",
+    }
+
+    for command, description in commands.items():
+        print(f"\n{command}:")
+        print(f"  Description: {description}")
+
+    save_history("Viewed IT commands")
+
+def save_history(action):
+    date = datetime.datetime.now().strftime("%Y-%m-%d %H:%M:%S")
+
+    with open("history.txt", "a") as file:
+        file.write(f"{date} - {action}\n")
+
+
+def show_history():
+    print("\n===== HISTORY =====")
+    try:
+        with open("history.txt", "r", encoding="utf-8") as file:
+        history = file.read()
+
+        if history:
+            print(history)
+        else:
+            print("No history found.")
+    except FileNotFoundError:
+        print("No history found.")
+
+
+
+def main():
+    while True:
+        print("\n")
+        print("=" * 35)
+        print("           TECHDESK v1.0")
+        print("=" * 35)
+        print("1. Computer Information")
+        print("2. Memory Calculator")
+        print("3. Password Generator")
+        print("4. Password Checker")
+        print("5. IT Commands")
+        print("6. Show History")
+        print("0. Exit")
+
+
+        print("=" * 35)
+
+        choice = input("Enter your choice (0-6): ")
+
+        if choice == "1":
+            computer_info()
+        elif choice == "2":
+            memory_calculator()
+        elif choice == "3":
+            password_generator()
+        elif choice == "4":
+            password_checker()
+        elif choice == "5":
+            it_commamds()
+        elif choice == "6":
+            show_history()
+        elif choice == "0":
+            print("Exiting the program...")
+            break
+        else:
+            print("Invalid choice! Please enter a number between 0 and 6.")
+
+if __name__ == "__main__":
+    main()q
